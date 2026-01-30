@@ -1,0 +1,91 @@
+{
+  "name": "flibbertigibbeting",
+  "displayName": "Flibbertigibbeting - Delightful Loading Messages",
+  "description": "Replace boring loading indicators with whimsical messages from flibbertigibbeting.dev",
+  "version": "0.1.0",
+  "publisher": "flibbertigibbeting",
+  "icon": "images/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/flibbertigibbeting/flibbertigibbeting-vscode"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "loading",
+    "status bar",
+    "fun",
+    "whimsical",
+    "productivity"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Flibbertigibbeting",
+      "properties": {
+        "flibbertigibbeting.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable/disable the status bar messages"
+        },
+        "flibbertigibbeting.category": {
+          "type": "string",
+          "default": "agentic",
+          "enum": [
+            "agentic",
+            "tech",
+            "whimsical",
+            "existential",
+            "scifi",
+            "systems"
+          ],
+          "description": "Category of messages to display"
+        },
+        "flibbertigibbeting.refreshInterval": {
+          "type": "number",
+          "default": 30000,
+          "minimum": 5000,
+          "description": "How often to fetch a new message (in milliseconds)"
+        },
+        "flibbertigibbeting.showOnlyWhenBusy": {
+          "type": "boolean",
+          "default": false,
+          "description": "Only show messages when VS Code is busy (tasks running, etc.)"
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "flibbertigibbeting.refresh",
+        "title": "Flibbertigibbeting: Get New Message"
+      },
+      {
+        "command": "flibbertigibbeting.toggle",
+        "title": "Flibbertigibbeting: Toggle Status Bar"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.30",
+    "@types/vscode": "^1.108.1",
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0",
+    "@vscode/vsce": "^2.32.0",
+    "eslint": "^8.54.0",
+    "typescript": "^5.9.3"
+  }
+}
